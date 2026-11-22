@@ -228,14 +228,14 @@
       if (show) $("refLink").value = C.SITE_URL.replace(/\/?$/, "/") + "?ref=" + S.account;
     }
     const ab = $("alphaBox");
-    if (ab) ab.hidden = !(GP_LIVE && S.account && g.level > 0 && /^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(C.GATE_API || ""));
+    if (ab) ab.hidden = !(GP_LIVE && S.account && g.level > 0 && /^https:\/\/gate\.omnikeykiix\.com$/.test(C.GATE_API || ""));
   }
 
   // ---------- Alpha invite (v19): sign a free message -> Worker checks the pass on-chain -> one-time link ----------
   async function claimAlpha(btn) {
     const out = $("alphaOut");
     const base = String(C.GATE_API || "").replace(/\/$/, "");
-    if (!S.signer || !S.account || !/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(base)) return;
+    if (!S.signer || !S.account || !/^https:\/\/gate\.omnikeykiix\.com$/.test(base)) return;
     btn.disabled = true; out.textContent = T("alpha_wait");
     try {
       const time = Math.floor(Date.now() / 1000);

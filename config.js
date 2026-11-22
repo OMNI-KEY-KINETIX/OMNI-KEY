@@ -47,7 +47,7 @@ window.OMNI = {
   GENESIS_OLD: "0x36305A14289cFCa04501425f97cdda61C017AC2B",
 
   // --- Автовыдача ссылки в канал Alpha (адрес Cloudflare Worker; пусто = блок скрыт) ---
-  GATE_API: "https://omni-key-gate.omnikeykiix.workers.dev",
+  GATE_API: "https://gate.omnikeykiix.com",
 
   // --- Сообщество ---
   SOCIAL: {
