@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://omni-key-kinetix.github.io/OMNI-KEY/sitemap.xml
+Sitemap: https://omnikeykiix.com/sitemap.xml

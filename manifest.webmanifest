@@ -1,0 +1,14 @@
+{
+  "name": "OMNI-KEY / KIIX",
+  "short_name": "OMNI-KEY",
+  "description": "OMNI-KEY: one artifact built from tokens, NFTs and smart contracts. Particle #1: KINETIX (KIIX) on BNB Chain.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "icons": [
+    { "src": "kiix-256.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "kiix-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

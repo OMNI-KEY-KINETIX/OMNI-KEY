@@ -1,0 +1,25 @@
+{
+  "name": "OMNI-KEY KIIX",
+  "timestamp": "2026-11-22T18:59:24+00:00",
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "keywords": [
+    "omni-key",
+    "kiix",
+    "bsc"
+  ],
+  "logoURI": "https://omnikeykiix.com/kiix-256.png",
+  "tokens": [
+    {
+      "chainId": 56,
+      "address": "0xaF82A50c0aC9CfF8c7F39da9Ff998921DB68bC94",
+      "name": "KINETIX",
+      "symbol": "KIIX",
+      "decimals": 18,
+      "logoURI": "https://omnikeykiix.com/kiix-256.png"
+    }
+  ]
+}

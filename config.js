@@ -26,7 +26,7 @@ window.OMNI = {
   REWARDS: "0x5F171D767b5D14957b31189990064a86e419Ba40",
 
   // --- Адрес сайта (для иконки токена в MetaMask), например https://username.github.io/omni-key/ ---
-  SITE_URL: "https://omni-key-kinetix.github.io/OMNI-KEY/",
+  SITE_URL: "https://omnikeykiix.com/",
 
   // --- Пул Pancake V2 и замок LP (PinkLock) ---
   PAIR: "0x313E697825fFB6145e8a2733Cf7c53c2C7CD0837",
