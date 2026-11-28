@@ -226,3 +226,51 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
 .tlIc{font-size:1.8rem;line-height:1}
 .tlLeft{color:var(--gold)}.tlDone{color:#00ffcc}
 @media (max-width:900px){#timeline .g2{grid-template-columns:1fr}}
+
+/* ===== v23: mobile / tablet ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+.hero .wrap>*,.panelRow>*,.twoCol>*,.g2>*,.g3>*,.g4>*,.tiers>*,.strip>*,.box,.card{min-width:0}
+img,canvas,svg,video{max-width:100%}
+.scroll{-webkit-overflow-scrolling:touch}
+.brand{flex:none}
+.menuBtn{display:none;padding:0;width:44px;height:44px;font-size:1.3rem;line-height:1;flex:none}
+header.top .btn,header.top .langSel{flex:none}
+#stars{width:100%;height:100%}
+.logoBox{overflow:clip;max-width:100%}
+@media (max-width:900px){.orb{width:min(420px,64vw)}.logoBox{padding:8px 0}}
+@media (max-width:1339px){
+  .menuBtn{display:inline-flex;align-items:center;justify-content:center}
+  header.top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:6px 20px 12px;background:#05070d;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(0,0,0,.6);max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto}
+  header.top.open nav{display:flex}
+  header.top nav a{display:block;padding:14px 4px;font-size:.9rem;letter-spacing:.1em;border-bottom:1px solid #131b2b}
+  header.top nav a:last-child{border-bottom:0}
+  .langSel{margin-left:auto}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .top .wrap{gap:8px}
+  .brand{font-size:0;gap:0}.brand small{display:none}.brand img{width:34px;height:34px}
+  header.top .btn:not(.menuBtn){padding:9px 10px;font-size:.74rem;letter-spacing:.02em;white-space:nowrap}
+  .langSel{max-width:72px;padding:8px 4px;font-size:.8rem}
+  h1{font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.15;overflow-wrap:anywhere}
+  h2{font-size:clamp(1.35rem,6.4vw,1.8rem);overflow-wrap:anywhere}
+  .g4,.tiers,.strip{grid-template-columns:1fr}
+  .row{flex-wrap:wrap}
+  .btns{flex-wrap:wrap}
+  td .btn{margin-bottom:4px}
+  .mono,.addr,code{overflow-wrap:anywhere;word-break:break-all}
+  footer .wrap{flex-direction:column}
+}
+@media (max-width:380px){
+  header.top .btn:not(.menuBtn){font-size:.7rem;padding:9px 8px}
+  .langSel{max-width:60px}
+}
+@media (pointer:coarse){
+  .btn{min-height:44px}.btn.sm{min-height:40px}
+  .note a,footer a,#socLinks a,.links a{display:inline-block;padding:11px 3px}
+  select,input{min-height:44px;font-size:16px}  /* 16px: iOS не приближает экран при вводе */
+}
+#alphaOut a.btn{display:block;text-align:center;margin:10px 0}
+.inputWrap{flex-wrap:wrap}
+@media (max-width:640px){.inputWrap .btn,#shareX{flex:1 1 100%;margin:6px 0 0 0!important}}

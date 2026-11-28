@@ -43,6 +43,14 @@
       window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url), "_blank", "noopener");
     });
   }
-  function init() { render(); wireShare(); setInterval(render, 60 * 60 * 1000); }
+  function wireMenu() {
+    var b = $("menuBtn"), h = document.querySelector("header.top"), n = $("mainNav"); if (!b || !h || !n) return;
+    function set(o) { h.classList.toggle("open", o); b.setAttribute("aria-expanded", o ? "true" : "false"); b.innerHTML = o ? "&#10005;" : "&#9776;"; }
+    b.addEventListener("click", function () { set(!h.classList.contains("open")); });
+    n.addEventListener("click", function (e) { if (e.target && e.target.tagName === "A") set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 1340) set(false); });
+  }
+  function init() { render(); wireShare(); wireMenu(); setInterval(render, 60 * 60 * 1000); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
