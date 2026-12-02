@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://bsc-dataseed.binance.org https://bsc-dataseed1.binance.org https://bsc-rpc.publicnode.com https://gate.omnikeykiix.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пульт управления · OMNI-KEY</title>
+<link rel="icon" href="kiix-256.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.ctl h2{font-size:1.15rem;letter-spacing:.04em;margin:0 0 10px}
+.ctl .box{margin:14px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:#5b6577;vertical-align:middle}
+.dot.ok{background:#2ee59d;box-shadow:0 0 8px #2ee59d}.dot.warn{background:#ffc94d;box-shadow:0 0 8px #ffc94d}.dot.bad{background:#ff5d6c;box-shadow:0 0 8px #ff5d6c}
+.bar{height:10px;background:#141c2b;border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d9b45a,#4a73ff)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #1b2538}
+.task input[type=checkbox]{width:22px;height:22px;margin-top:2px;flex:none;min-height:0}
+.task.done span.t{opacity:.45;text-decoration:line-through}
+.task .due{font-size:.8rem;color:#9aa6bd;display:block}
+.task .due.late{color:#ff8d98}.task .due.soon{color:#ffc94d}
+.ctl input[type=text],.ctl input[type=number],.ctl input[type=date]{background:#080c14;color:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-family:var(--mono);font-size:1rem;max-width:100%}
+.big{font-family:var(--mono);font-size:1.5rem;color:var(--gold)}
+.ctl .row{flex-wrap:nowrap;align-items:center;gap:12px}.ctl .row>span{flex:1;min-width:0}.ctl .row>b{text-align:right;flex:none;max-width:60%}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="artifact-mark.png" alt="OMNI-KEY">OMNI-KEY <small>/ ПУЛЬТ</small></a>
+  <button id="refresh" class="btn sm" type="button" style="margin-left:auto">Обновить</button>
+</div></header>
+
+<main class="wrap ctl" style="padding-top:24px;padding-bottom:50px;max-width:860px">
+  <h1 style="font-size:clamp(1.6rem,6vw,2.4rem);margin:.2em 0">Пульт управления</h1>
+  <p class="note">Служебная страница оператора. Только чтение: она ничего не подписывает и не отправляет, ключей не просит. Данные берутся из блокчейна, чек-лист и копилка хранятся только в этом браузере.</p>
+
+  <div class="box" id="weekBox"></div>
+
+  <div class="box"><h2>1. Системы</h2><div id="sys">Проверяю…</div></div>
+  <div class="box"><h2>2. Деньги и газ команды</h2><div id="money">Загружаю…</div></div>
+  <div class="box"><h2>3. Пропуска (Gate Pass)</h2><div id="passes">Загружаю…</div></div>
+  <div class="box"><h2>4. Ликвидность и замки</h2><div id="liq">Загружаю…</div></div>
+  <div class="box"><h2>5. Ключевые даты</h2><div id="dates"></div></div>
+
+  <div class="box"><h2>6. Копилка на аппаратный кошелёк</h2>
+    <p class="note">Цель до $100. Введи, сколько уже отложено (хранится только на этом устройстве).</p>
+    <div class="flex"><input id="hwSaved" type="number" min="0" step="1" inputmode="decimal" placeholder="Отложено, $"><span class="big" id="hwPct"></span></div>
+    <div class="bar"><i id="hwBar" style="width:0"></i></div>
+    <p class="note" id="hwNote"></p>
+  </div>
+
+  <div class="box"><h2>7. Чек-лист оператора</h2><div id="tasks"></div>
+    <div class="flex" style="margin-top:12px"><input id="newTask" type="text" placeholder="Своя задача" style="flex:1;min-width:180px"><button id="addTask" class="btn sm" type="button">Добавить</button><button id="resetTasks" class="btn sm" type="button">Сбросить</button></div>
+  </div>
+
+  <p class="note" id="upd"></p>
+  <p class="note">Не финансовая и не юридическая консультация. NFA, DYOR.</p>
+</main>
+<script src="ethers.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="control.js"></script>
+</body>
+</html>
