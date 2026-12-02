@@ -43,6 +43,13 @@
       window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url), "_blank", "noopener");
     });
   }
+  function legalLabel() {
+    var a = $("legalLink"); if (!a) return;
+    var M = { ru: "Право · Условия · Риски · Конфиденциальность", uk: "Право · Умови · Ризики · Конфіденційність", en: "Legal · Terms · Risks · Privacy",
+      zh: "法律 · 条款 · 风险 · 隐私", ja: "法的情報 · 規約 · リスク · プライバシー", es: "Legal · Condiciones · Riesgos · Privacidad",
+      tr: "Yasal · Koşullar · Riskler · Gizlilik", vi: "Pháp lý · Điều khoản · Rủi ro · Quyền riêng tư" };
+    a.textContent = M[window.LANG] || M.en;
+  }
   function wireMenu() {
     var b = $("menuBtn"), h = document.querySelector("header.top"), n = $("mainNav"); if (!b || !h || !n) return;
     function set(o) { h.classList.toggle("open", o); b.setAttribute("aria-expanded", o ? "true" : "false"); b.innerHTML = o ? "&#10005;" : "&#9776;"; }
@@ -51,6 +58,6 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
     window.addEventListener("resize", function () { if (window.innerWidth >= 1340) set(false); });
   }
-  function init() { render(); wireShare(); wireMenu(); setInterval(render, 60 * 60 * 1000); }
+  function init() { render(); wireShare(); wireMenu(); legalLabel(); setInterval(render, 60 * 60 * 1000); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
