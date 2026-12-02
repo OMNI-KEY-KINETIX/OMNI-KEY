@@ -22,7 +22,17 @@
   var cf = function (n) { return new Intl.NumberFormat(LOC, { notation: "compact", maximumFractionDigits: 2 }).format(n); };
   var dtf = function (ts) { return new Intl.DateTimeFormat(LOC, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(ts * 1000)); };
   var fmtUsd = function (n) { return n < 0.01 ? "$" + n.toPrecision(2) : "$" + nf(n, n < 100 ? 2 : 0); };
-  var fmtPrice = function (n) { return "$" + n.toExponential(2).replace("e-", "e−"); };
+  var fmtPrice = function (n) {
+    if (!isFinite(n) || n <= 0) return "$0";
+    if (n >= 0.01) return "$" + nf(n, 4);
+    var dg = Math.min(12, -Math.floor(Math.log10(n)) + 2);   /* 3 значащие цифры: $0.00000086 */
+    return "$" + n.toLocaleString(LOC, { minimumFractionDigits: 0, maximumFractionDigits: dg });
+  };
+  var fmtJ = function (j) {
+    var SI = T("si"); if (!isFinite(j) || j <= 0) return "0 " + SI[0];
+    var i = 0; while (j >= 1000 && i < SI.length - 1) { j /= 1000; i++; }
+    return nf(j, 2) + " " + SI[i];
+  };
   var fe = function (x) { return Number(E.formatUnits(x, 18)); };
   var short = function (a) { return a.slice(0, 6) + "…" + a.slice(-4); };
   var isHash = function (h) { return /^0x[0-9a-fA-F]{64}$/.test(h); };
@@ -153,12 +163,12 @@
       ["nb_tl_chain", chain, T(chain === "bad" ? "nb_chain_bad" : "nb_chain_ok", { b: nf(d.block), s: age })],
       ["nb_tl_liq", liq, T(liq === "ok" ? "nb_liq_ok" : liq === "warn" ? "nb_liq_low" : "nb_liq_bad", { v: fmtUsd(d.tvl) })],
       ["nb_tl_sec", sec, T(sec === "ok" ? "nb_sec_ok" : "nb_sec_bad")],
-      ["nb_tl_act", act, n === null ? "…" : T(n > 0 ? "nb_act_some" : "nb_act_none", { n: n, h: hrs })]];
+      ["nb_tl_act", act, n === null ? T("nb_feed_err").split(". ")[0] : T(n > 0 ? "nb_act_some" : "nb_act_none", { n: n, h: hrs })]];
     $("nbTl").innerHTML = tl.map(function (x) { return '<div class="tl ' + x[1] + '"><i></i><div><b>' + T(x[0]) + "</b><span>" + x[2] + "</span></div></div>"; }).join("");
     var mk = [];
     mk.push(["nb_m_price", fmtPrice(d.price)]); mk.push(["nb_m_tvl", fmtUsd(d.tvl)]);
     mk.push(["nb_m_staked", cf(d.staked) + " KIIX"]); mk.push(["nb_m_emis", cf(d.rate * 86400) + " KIIX"]);
-    mk.push(["nb_m_energy", (d.staked * C.ENERGY_PER_KIIX_J).toExponential(2).replace("e+", "e") + " J"]);
+    mk.push(["nb_m_energy", fmtJ(d.staked * C.ENERGY_PER_KIIX_J)]);
     if (d.passes) { var s = d.passes.reduce(function (a, p) { return a + p[0]; }, 0), m = d.passes.reduce(function (a, p) { return a + p[1]; }, 0); mk.push(["nb_m_passes", nf(s) + " / " + nf(m)]); }
     var days = Math.max(0, Math.round((new Date(C.LP_LOCK_UNTIL + "T00:00:00Z").getTime() / 1000 - Date.now() / 1000) / 86400));
     mk.push(["nb_m_lock", nf(days)]); mk.push(["nb_m_vest", cf(d.balVest) + " KIIX"]);
