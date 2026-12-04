@@ -106,12 +106,13 @@
   };
   const energyOf = (wei) => Number(ethers.formatUnits(wei, 18)) * C.ENERGY_PER_KIIX_J;
   const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
-  const fmtApr = (bps, hasStake) => {
+  // Daily charge: KIIX per day per 1,000 KIIX staked in a tier, AFTER the 10% claim fee (tokens, not dollars).
+  const fmtCharge = (bps, hasStake) => {
     if (!hasStake) return T("apr_first");
-    const p = Number(bps) / 100;
-    if (p > 1e6) return T("over_1m");
-    if (p > 1000) return T("apr_cap");
-    return p.toLocaleString(window.LOCALE, { maximumFractionDigits: 0 }) + "%";
+    const d = (Number(bps) / 10000) * 1000 / 365 * 0.9;
+    if (!isFinite(d)) return T("apr_first");
+    if (d > 100000) return T("charge_cap", { n: (100000).toLocaleString(window.LOCALE) });
+    return T("charge_per", { n: Math.round(d).toLocaleString(window.LOCALE) });
   };
   let toastT;
   function toast(msg, err) {
@@ -143,7 +144,7 @@
       <button class="tier" data-t="${i}" type="button">
         <b>${t.name}</b><div class="m">×${t.mult.toFixed(1)}</div>
         <small>${t.days === 0 ? T("tier_nolock") : T("tier_lock", { d: t.days })}</small>
-        <div class="apr" id="apr${i}">APR —</div>
+        <div class="apr"><span class="cl">${T("charge")}</span><span class="cv" id="apr${i}">—</span><span class="cn">${T("charge_note")}</span></div>
       </button>`).join("");
     document.querySelectorAll(".tier").forEach((b) => b.addEventListener("click", () => { S.tier = +b.dataset.t; markTier(); recalcButtons(); }));
     markTier();
@@ -320,7 +321,7 @@
     $("sPool").textContent = fmtTok(g.funded - g.paid, 0);
     $("gStaked").textContent = fmtTok(g.staked, 0) + " KIIX";
     $("gPerYear").textContent = fmtTok(g.perYear, 0) + " KIIX";
-    for (let i = 0; i < 4; i++) $("apr" + i).textContent = "APR " + fmtApr(g.apr[i], g.weight > 0n);
+    for (let i = 0; i < 4; i++) $("apr" + i).textContent = fmtCharge(g.apr[i], g.weight > 0n);
   }
 
   // ---------- user data ----------
