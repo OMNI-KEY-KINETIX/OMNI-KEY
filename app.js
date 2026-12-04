@@ -110,6 +110,7 @@
     if (!hasStake) return T("apr_first");
     const p = Number(bps) / 100;
     if (p > 1e6) return T("over_1m");
+    if (p > 1000) return T("apr_cap");
     return p.toLocaleString(window.LOCALE, { maximumFractionDigits: 0 }) + "%";
   };
   let toastT;
